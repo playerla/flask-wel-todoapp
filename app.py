@@ -18,5 +18,16 @@ class TodoApp(FlaskWelApp):
 
 app = TodoApp()
 
+# Seed demo data so the app is not empty on a fresh start
+# (e.g. free-tier hosts with an ephemeral filesystem / in-memory DB)
+with app.app_context():
+    if Todo.query.count() == 0:
+        db.session.add_all([
+            Todo(todo="Try flask-socketio-lit-html"),
+            Todo(todo="Add a todo, watch it update live"),
+            Todo(todo="Open this page in a second browser"),
+        ])
+        db.session.commit()
+
 if __name__ == "__main__":
-    app.runApp(port=environ.get('PORT') or 5000)
+    app.runApp(port=int(environ.get('PORT') or 5000))
