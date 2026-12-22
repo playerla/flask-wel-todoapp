@@ -6,6 +6,7 @@ from os import environ
 class Todo(db.Model):
     """Todo webcomponent model"""
     todo = db.Column(db.String(80))
+    done = db.Column(db.Boolean, default=False)
 
 
 class TodoApp(FlaskWelApp):
