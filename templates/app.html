@@ -4,73 +4,33 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216">
     <title>Todos</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✓</text></svg>">
     <script src="{{url_for('todo-item.static', filename='socketio-4.1.2.js')}}"></script>
     <script src="{{url_for('todo-item.static', filename='element.js')}}"></script>
     <script type="module" src="{{url_for('todo-item.webcomponent')}}"></script>
     <style>
-      :root {
-        --bg: #f6f7f9;
-        --surface: #ffffff;
-        --text: #171a21;
-        --muted: #6b7280;
-        --border: #e3e6eb;
-        --accent: #2563eb;
-        --accent-text: #ffffff;
-        --danger: #dc2626;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #101216;
-          --surface: #1a1d24;
-          --text: #eceef2;
-          --muted: #9aa1ad;
-          --border: #2a2e38;
-          --accent: #3b82f6;
-          --danger: #f87171;
-        }
-      }
-      * { box-sizing: border-box; }
       body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .app {
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
         min-height: 100dvh;
         max-width: 36rem;
-        margin-inline: auto;
+        margin: 0 auto;
         padding-inline: 1rem;
+        font: 16px/1.45 system-ui, sans-serif;
       }
-      header { padding: 1.5rem 0 0.5rem; }
-      h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
-      header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
-      main { flex: 1; padding: 0.75rem 0 1rem; }
+      main { flex: 1; }
       form-todo-item {
         position: sticky;
         bottom: 0;
-        padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
-        background: var(--bg);
+        padding-block: .75rem calc(.75rem + env(safe-area-inset-bottom));
+        background: Canvas;
       }
     </style>
   </head>
   <body>
-    <div class="app">
-      <header>
-        <h1>Todos</h1>
-        <p>Live sync — open this page in a second browser.</p>
-      </header>
-      <main>
-        <ul-todo-item></ul-todo-item>
-      </main>
-      <form-todo-item></form-todo-item>
-    </div>
+    <h1>Todos</h1>
+    <main><ul-todo-item></ul-todo-item></main>
+    <form-todo-item></form-todo-item>
   </body>
 </html>
