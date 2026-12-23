@@ -1,12 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Todos</title>
     <script src="{{url_for('todo-item.static', filename='socketio-4.1.2.js')}}"></script>
     <script src="{{url_for('todo-item.static', filename='element.js')}}"></script>
     <script type="module" src="{{url_for('todo-item.webcomponent')}}"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+        max-width: 36rem;
+        margin: 0 auto;
+        padding-inline: 1rem;
+        font: 16px/1.45 system-ui, sans-serif;
+      }
+      main { flex: 1; }
+      form-todo-item {
+        position: sticky;
+        bottom: 0;
+        padding-block: .75rem calc(.75rem + env(safe-area-inset-bottom));
+        background: Canvas;
+      }
+    </style>
   </head>
   <body>
-  <form-todo-item></form-todo-item>
-  <ul-todo-item></ul-todo-item>
+    <h1>Todos</h1>
+    <main><ul-todo-item></ul-todo-item></main>
+    <form-todo-item></form-todo-item>
   </body>
 </html>
