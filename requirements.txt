@@ -1,2 +1,2 @@
-flask-socketio-lit-html==0.2.1
+flask-socketio-lit-html==0.2.2
 gunicorn
