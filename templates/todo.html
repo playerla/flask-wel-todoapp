@@ -1,15 +1,116 @@
 {% extends "webcomponent_base.js" %}
 
 
+{% block style %}
+:host { display: block; }
+.row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+}
+label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+    padding-block: 0.625rem;
+    cursor: pointer;
+}
+input[type="checkbox"] {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+.text { overflow-wrap: anywhere; }
+.row:has(input:checked) .text {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+.delete {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: none;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.delete:hover { color: var(--danger); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+    .text, .delete { transition: color 0.15s; }
+}
+{% endblock %}
+
+
 {% block render %}
-<input type="checkbox" ?checked=${this.done} @change="${e => { this.done = e.target.checked; this.set(); }}">${ this.todo }
-<button @click="${ this.delete_ }">Delete</button>
+<div class="row">
+    <label>
+        <input type="checkbox" ?checked=${this.done} @change="${e => { this.done = e.target.checked; this.set(); }}">
+        <span class="text">${ this.todo }</span>
+    </label>
+    <button class="delete" aria-label="Delete todo" @click="${ this.delete_ }">×</button>
+</div>
+{% endblock %}
+
+
+{% block style_form %}
+form { display: flex; gap: 0.5rem; }
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+}
+input[type="text"]::placeholder { color: var(--muted); }
+button {
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 0;
+    border-radius: 0.875rem;
+    background: var(--accent);
+    color: var(--accent-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+button:active { filter: brightness(0.92); }
 {% endblock %}
 
 
 {% block form %}
 <form onsubmit="return false;">
-    <input type="text" id="todo" value="task">
+    <input type="text" id="todo" placeholder="Add a todo…" maxlength="80"
+           autocomplete="off" enterkeyhint="done" autofocus
+           aria-label="New todo">
     <button id="submit-button" @click="${ this.add_event }">Add</button>
 </form>
+{% endblock %}
+
+
+{% block list_style %}
+ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 {% endblock %}
