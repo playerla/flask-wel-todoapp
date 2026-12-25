@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Todos (Datastar)</title>
+    <script type="module" src="{{ url_for('static', filename='datastar.js') }}"></script>
+    <style>
+      body { box-sizing: border-box; display: flex; flex-direction: column;
+             min-height: 100dvh; max-width: 36rem; margin: 0 auto;
+             padding-inline: 1rem; font: 16px/1.45 system-ui, sans-serif; }
+      main { flex: 1; }
+      ul { margin: 0; padding: 0; list-style: none; }
+      .row { display: flex; align-items: center; border-bottom: 1px solid GrayText; }
+      label { display: flex; align-items: center; gap: .75rem; flex: 1;
+              min-width: 0; min-height: 3rem; cursor: pointer; }
+      input[type="checkbox"] { flex: none; width: 1.5rem; height: 1.5rem;
+                               margin: 0; accent-color: AccentColor; }
+      span { overflow-wrap: anywhere; }
+      .row:has(input:checked) span { color: GrayText; text-decoration: line-through; }
+      .delete { flex: none; width: 2.75rem; height: 2.75rem; border: 0;
+                background: none; color: GrayText; font-size: 1.25rem; cursor: pointer; }
+      form { display: flex; gap: .5rem; position: sticky; bottom: 0;
+             padding-block: .75rem calc(.75rem + env(safe-area-inset-bottom));
+             background: Canvas; }
+      form input, form button { box-sizing: border-box; min-height: 3rem; font: inherit; }
+      form input { flex: 1; min-width: 0; padding-inline: .75rem; }
+      :focus-visible { outline: 2px solid AccentColor; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <h1>Todos</h1>
+    <!-- data-init opens the long-lived SSE stream for live updates -->
+    <main data-init="@get('/stream')">
+      {{ todos_html | safe }}
+    </main>
+    <form data-on:submit__prevent="@post('/todos')">
+      <input type="text" data-bind:new-todo placeholder="Add a todo…" maxlength="80"
+             autocomplete="off" enterkeyhint="done" autofocus aria-label="New todo">
+      <button>Add</button>
+    </form>
+  </body>
+</html>
