@@ -1,0 +1,13 @@
+<ul id="todos">
+  {% for todo in todos %}
+  <li class="row" id="todo-{{ todo.id }}">
+    <label>
+      <input type="checkbox" {% if todo.done %}checked{% endif %}
+             data-on:change="@post('/todos/{{ todo.id }}/toggle')">
+      <span>{{ todo.todo }}</span>
+    </label>
+    <button class="delete" aria-label="Delete todo"
+            data-on:click="@delete('/todos/{{ todo.id }}')">×</button>
+  </li>
+  {% endfor %}
+</ul>
