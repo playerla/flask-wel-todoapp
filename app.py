@@ -1,4 +1,4 @@
-from flask_socketio_lit_html.webcomponent_base import FlaskWelApp, db
+from flask_wel.webcomponent_base import FlaskWelApp, db
 from flask import render_template
 from os import environ
 
@@ -24,7 +24,7 @@ app = TodoApp()
 with app.app_context():
     if Todo.query.count() == 0:
         db.session.add_all([
-            Todo(todo="Try flask-socketio-lit-html"),
+            Todo(todo="Try flask-wel"),
             Todo(todo="Add a todo, watch it update live"),
             Todo(todo="Open this page in a second browser"),
         ])
