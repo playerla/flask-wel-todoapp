@@ -5,7 +5,9 @@ services:
     plan: free
     region: frankfurt
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --worker-class gevent --workers 1 --bind 0.0.0.0:$PORT app:app
+    # Behind Render's LB the 2s keep-alive default races connection reuse;
+    # origin logged idle 200s while clients saw dropped responses.
+    startCommand: gunicorn --worker-class gevent --workers 1 --keep-alive 75 --bind 0.0.0.0:$PORT app:app
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
